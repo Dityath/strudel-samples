@@ -1,6 +1,6 @@
 setcpm(175/4)
 samples('github:tidalcycles/dirt-samples')
-samples('http://localhost:8787/strudel.json?v=8')
+samples('github:Dityath/strudel-samples/main/dongker')
 
 // groups
 const breaks = slider(1, 0, 1, 1)
