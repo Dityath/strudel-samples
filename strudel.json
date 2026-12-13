@@ -1,0 +1,7 @@
+{
+  "_base": "https://raw.githubusercontent.com/Dityath/strudel-samples/main/",
+  "shots": [
+    "shots/01.wav", "shots/02.wav", "shots/03.wav", "shots/04.wav", "shots/05.wav",
+    "shots/06.wav", "shots/07.wav", "shots/08.wav", "shots/09.wav", "shots/10.wav"
+  ]
+}
