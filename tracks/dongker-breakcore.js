@@ -131,7 +131,7 @@ $: s("vokal").n(vokChopBar)
 
 // gitar reff
 $: s("instreff2/16").fit().chop(32).late(buildStart)
-  .hpf(buildP.fmap(p => 150 + p * p * 1500))
+  .hpf(buildP.fmap(p => 150 > p * p * 1500))
   .gain(.55).postgain(introBg.mul(buildSec).mul(mixMusik))
   .color("khaki")._scope()
 
@@ -170,18 +170,18 @@ $: n("0 ~ 4 ~ ~ 0 4 ~").s("amencutup").cut(7)
   .postgain(riser.mul(buildSec).mul(mixDrum))
   .color("tan")._punchcard()
 
-// gitar puncak
+// gitar peak kayanya
 $: s("instreff2/16").fit().chop(32).late(peakStart).hpf(250)
   .gain(.5).postgain(introBg.mul(peakSec).mul(mixMusik))
   .color("khaki")._scope()
 
-// sub puncak
+// sub peak
 $: note("<[c2 d2] eb2 f2 bb2 [g2 d2] eb2 f2 [bb2 a2] [g2 d2] eb2 f2 [bb2 a2] [g2 d2] eb2 f2 [bb2 a2]>").late(peakStart)
   .s("sine").attack(.01).decay(.4).sustain(.5).release(.15).shape(.25)
   .gain(.7).postgain(sub.mul(peakSec).mul(mixSub))
   .color("yellow")._scope()
 
-// chaos puncak
+// chaos peak
 $: n(irand(32).segment(32)).s("amencutup").cut(8)
   .sometimesBy(.4, x => x.ply(2))
   .sometimesBy(.2, x => x.speed(-1))
@@ -190,7 +190,7 @@ $: n(irand(32).segment(32)).s("amencutup").cut(8)
   .gain(.3).postgain(chaos.mul(peakSec).mul(mixDrum).mul(mixChaos))
   .color("crimson")._punchcard()
 
-// vokal chop puncak
+// vokal chop peak
 $: s("vokal").n("<78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93>")
   .splice(16, "<[0 0 ~ 0 4 ~ 4 4 8 ~ 8 [8 8 8] 12 12 [13 13] [14 14 14 14]] [0 ~ [0 0] ~ 2 ~ [2 2] ~ 6 6 6 6 ~ ~ [10 10 10 10] [10 10 10 10]] [3 2 1 0 7 6 5 4 11 10 9 8 15 14 13 12] [0 [0 0] [0 0 0] [0 0 0 0] 8 [8 8] [8 8 8] [8 8 8 8] ~ ~ 12 ~ 14 ~ [15 15 15 15] [15 15 15 15]]>").cut(9)
   .late(peakStart)
@@ -199,7 +199,7 @@ $: s("vokal").n("<78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93>")
   .gain(.8).postgain(peakChop.mul(peakSec).mul(mixChop))
   .color("magenta")._punchcard()
 
-// pukulan akhir
+// last outro akhir
 $: n("0").s("amencutup").cut(11)
   .room(.6).size(.8)
   .gain(.9).postgain(breaks.mul(outroBar1).mul(mixDrum))
